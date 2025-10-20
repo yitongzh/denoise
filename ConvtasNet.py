@@ -34,8 +34,8 @@ speech_metadata_test = [v for v in speech_metadata.values() if v.get('split') ==
 train_dataset = SpeechNoiseDataset(speech_metadata_train, noise_metadata, METAMETA_PATH, target_sr=16000, duration=3, snr_range=(0, 10))
 test_dataset = SpeechNoiseDataset(speech_metadata_test, noise_metadata, METAMETA_PATH, target_sr=16000, duration=3, snr_range=(0, 10))
 
-train_loader = DataLoader(train_dataset, batch_size=16, shuffle=True)
-test_loader = DataLoader(test_dataset, batch_size=16, shuffle=True)
+train_loader = DataLoader(train_dataset, batch_size=4, shuffle=True)
+test_loader = DataLoader(test_dataset, batch_size=4, shuffle=True)
 
 # --------------------构建模型--------------------
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
